@@ -1,0 +1,11 @@
+# Made fresh on every build by GitHub Actions
+android/
+node_modules/
+out/
+package-lock.json
+
+# Never put signing keys in the repository
+*.keystore
+*.jks
+key/
+KEYSTORE_BASE64.txt
