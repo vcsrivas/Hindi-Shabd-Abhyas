@@ -1,16 +1,16 @@
 हिंदी शब्द अभ्यास
 
-This is an App for school children as well as grown ups who want to learn general hindi.
+- This is an App for school children as well as grown ups who want to learn general hindi.
 
-The App displays 10 hidi words daily alongwith their meaning in english and usage in hindi.
+- The App displays 10 hindi words daily, along with their meaning in english and usage in hindi.
 
-One can practice hindi by choosing 10, 20, 30, 40 or 50 words per session. The words for practice comes from all the words in the database.
+- One can practice hindi by choosing 10, 20, 30, 40 or 50 words per session. The words for practice comes from all the words in the database.
 
-One can take quiz from the words which have already been displayed to the learner and stored on the learners system.
+- One can take quiz from the words which have already been displayed to the learner and stored on the learners system.
 
-One can search for words either in hindi or english. It will display only from the list in the database.
+- One can search for words either in hindi or english. It will display only from the list in the database.
 
-One's records of the words learned are saved in the system on daily basis and the scores of Practice and Quiz are also saved.
+- One's records of the words learned are saved in the system on daily basis and the scores of Practice and Quiz are also saved.
 
 DISCLAIMER / अस्वीकरण
 
