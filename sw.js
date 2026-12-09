@@ -1,11 +1,11 @@
 /* Offline support for हिंदी शब्द अभ्यास.
    Change VERSION whenever you change any file, so phones pick up the new copy. */
-const VERSION = 'v2-2026-12-07';
+const VERSION = 'v4-2026-12-09';
 const CACHE = 'hsa-' + VERSION;
 const APP_FILES = [
   './', './index.html', './words.json', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/icon-32.png'
+  './icons/apple-touch-icon.png', './icons/icon-32.png', './privacy-policy.html'
 ];
 
 self.addEventListener('install', e => {
