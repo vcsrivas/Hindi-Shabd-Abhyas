@@ -1,4 +1,4 @@
-Hindi Shabd Abhyas (हिंदी शब्द अभ्यास) — installable Hindi vocabulary app
+Hindi Shabd Abhyas — installable Hindi vocabulary app
 =========================================================================
 
 Disclaimer / अस्वीकरण
