@@ -94,6 +94,11 @@
     header { padding-top:max(12px, env(safe-area-inset-top)); padding-left:max(16px, env(safe-area-inset-left)); padding-right:max(16px, env(safe-area-inset-right)); }
     main { padding-bottom:max(16px, env(safe-area-inset-bottom)); }
     #loader { padding:24px 4px; }
+    #toast { position:fixed; left:12px; right:12px; bottom:max(16px, env(safe-area-inset-bottom)); max-width:560px; margin:0 auto;
+             background:#1f2933; color:#fff; border-radius:12px; padding:14px 16px; font-size:15px; line-height:1.5; z-index:40; }
+    #toast b { color:#fde68a; }
+    #toast button { background:none; border:1px solid rgba(255,255,255,.5); color:#fff; border-radius:8px; padding:6px 12px;
+                    font:inherit; font-size:14px; margin-top:10px; cursor:pointer; }
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -103,6 +108,12 @@
     <div id="who" style="flex-direction:column;align-items:flex-end;gap:2px"><span id="saveMode"></span></div>
   </header>
 
+
+  <div id="toast" class="hidden" role="status" aria-live="polite">
+    <div><b>No sound?</b> Your phone needs a <b>Hindi voice</b> for its text-to-speech, and the <b>media volume</b> turned up.</div>
+    <div style="margin-top:6px;font-size:14px;opacity:.9">Android: Settings → search “Text-to-speech” → Preferred engine: <b>Speech Recognition and Synthesis from Google</b> → ⚙ → Install voice data → <b>Hindi (India)</b>. Then try 🔊 again.</div>
+    <button type="button" id="toastClose">OK</button>
+  </div>
 
   <div id="appView">
     <nav>
@@ -164,9 +175,39 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
-  function speak(text) {
-    try { const u = new SpeechSynthesisUtterance(text); u.lang = 'hi-IN'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  /* ---------- Reading words aloud (uses the phone's own text-to-speech) ---------- */
+  let HI_VOICE = null, helpShown = false;
+  const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function pickVoice() {
+    try {
+      const vs = speechSynthesis.getVoices() || [];
+      HI_VOICE = vs.find(v => /^hi([-_]|$)/i.test(v.lang) && v.localService) || vs.find(v => /^hi([-_]|$)/i.test(v.lang)) || null;
+    } catch (e) { HI_VOICE = null; }
   }
+  if (canSpeak) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) {} }
+  function speakHelp() {
+    if (helpShown) return;
+    helpShown = true;
+    $('toast').classList.remove('hidden');
+  }
+  function speak(text) {
+    if (!canSpeak) { speakHelp(); return; }
+    pickVoice();
+    let started = false;
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'hi-IN';
+      if (HI_VOICE) u.voice = HI_VOICE;
+      u.rate = 0.9;
+      u.onstart = () => { started = true; };
+      u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') speakHelp(); };
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+      // A short pause after cancel(): some Android Chrome versions drop a word spoken immediately after cancelling.
+      setTimeout(() => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { speakHelp(); } }, 80);
+      setTimeout(() => { if (!started) speakHelp(); }, 3000);
+    } catch (e) { speakHelp(); }
+  }
+  $('toastClose').addEventListener('click', () => $('toast').classList.add('hidden'));
   function wordCard(w) {
     return `<div class="card">
       <div class="row between"><span class="word hi">${esc(w.h)}</span>
@@ -440,6 +481,7 @@
         <div class="chips">${d.words.map(w => `<span class="chip hi">${esc(w.h)}</span>`).join('')}</div></details>`).join('')
       : '<p class="muted">No words yet. Open "Today" to get your first 10 words.</p>';
     h += `<p class="muted" style="margin-top:16px">${esc($('saveMode').textContent)}.</p>`;
+    h += `<p class="muted"><a href="privacy-policy.html" style="color:var(--blue)">Privacy policy</a></p>`;
     el.innerHTML = h;
   }
 
