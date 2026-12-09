@@ -1,91 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1f4e78">
-  <title>Privacy Policy – Hindi Shabd Abhyas</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    :root { --bg:#f6f4ef; --ink:#1f2933; --muted:#4b5563; --blue:#1f4e78; --line:#e5e1d8; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 Inter, 'Noto Sans Devanagari', system-ui, sans-serif; }
-    header { background:var(--blue); color:#fff; padding:max(14px, env(safe-area-inset-top)) 18px 14px; display:flex; align-items:center; gap:10px; }
-    header img { width:34px; height:34px; border-radius:8px; }
-    header a { color:#fff; text-decoration:none; font-weight:600; font-size:18px; }
-    main { max-width:720px; margin:0 auto; padding:20px 18px 40px; }
-    h1 { font-size:28px; line-height:1.2; margin:8px 0 4px; }
-    h2 { font-size:19px; margin:28px 0 6px; color:var(--blue); }
-    p, li { max-width:68ch; }
-    .muted { color:var(--muted); font-size:14px; }
-    .box { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:16px 0; }
-    .hi { font-family:'Noto Sans Devanagari', sans-serif; }
-    a { color:var(--blue); }
-  </style>
-</head>
-<body>
-  <header>
-    <img src="icons/icon-192.png" alt="">
-    <a href="index.html">Hindi Shabd Abhyas</a>
-  </header>
-  <main>
-    <h1>Privacy Policy</h1>
-    <p class="muted">App: Hindi Shabd Abhyas (हिंदी शब्द अभ्यास) · Effective date: 9 December 2026</p>
+Privacy Policy
+App: Hindi Shabd Abhyas (हिंदी शब्द अभ्यास) · Effective date: 9 December 2026
 
-    <div class="box">
-      <strong>In short:</strong> Hindi Shabd Abhyas does not ask for, collect or share any personal information.
-      There is no account, no login and no name. Your daily words and quiz scores stay on your own device.
-      <p class="hi" style="margin:8px 0 0">संक्षेप में: यह ऐप आपकी कोई व्यक्तिगत जानकारी न माँगता है, न एकत्र करता है और न किसी से साझा करता है। आपके दैनिक शब्द और अंक केवल आपके अपने फ़ोन में रहते हैं।</p>
-    </div>
+In short: Hindi Shabd Abhyas does not ask for, collect or share any personal information. There is no account, no login and no name. Your daily words and quiz scores stay on your own device.
+संक्षेप में: यह ऐप आपकी कोई व्यक्तिगत जानकारी न माँगता है, न एकत्र करता है और न किसी से साझा करता है। आपके दैनिक शब्द और अंक केवल आपके अपने फ़ोन में रहते हैं।
 
-    <p>This policy explains how the Hindi Shabd Abhyas app (“the app”), published by its developer as shown on the app’s Google Play page (“the developer”, “we”), handles information.</p>
+This policy explains how the Hindi Shabd Abhyas app (“the app”), published by its developer as shown on the app’s Google Play page (“the developer”, “we”), handles information.
 
-    <h2>1. Information we collect</h2>
-    <p>None. The app has no sign-up, login, name field, contact form, advertising or analytics. It does not ask for any device permissions such as contacts, camera, microphone, location, photos or files.</p>
+1. Information we collect
+None. The app has no sign-up, login, name field, contact form, advertising or analytics. It does not ask for any device permissions such as contacts, camera, microphone, location, photos or files.
 
-    <h2>2. Information stored on your device</h2>
-    <p>To work, the app saves the following on your device only, in the app’s own storage:</p>
-    <ul>
-      <li>the Hindi words given to you on each day, and</li>
-      <li>your quiz and practice-test results (date, number of questions, number correct).</li>
-    </ul>
-    <p>This information is never sent to the developer or to anyone else. The developer cannot see it.</p>
+2. Information stored on your device
+To work, the app saves the following on your device only, in the app’s own storage:
 
-    <h2>3. Services the app uses</h2>
-    <p>When the app opens with an internet connection, your device loads it from these services. As with any website, they receive standard technical information that every internet connection carries, such as your IP address and browser or device type. The app does not send them any of your words or scores.</p>
-    <ul>
-      <li><strong>GitHub Pages</strong> (GitHub, Inc.), which hosts the app’s files. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</li>
-      <li><strong>Google Fonts</strong> (Google LLC), which provides the Hindi and English fonts. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
-    </ul>
-    <p>The 🔊 button uses your device’s own text-to-speech feature to read a word aloud. Depending on your phone, that feature may be provided by an online speech service from your device or browser maker, which then receives the word being spoken.</p>
+the Hindi words given to you on each day, and
+your quiz and practice-test results (date, number of questions, number correct).
+This information is never sent to the developer or to anyone else. The developer cannot see it.
 
-    <h2>4. Cookies, advertising and tracking</h2>
-    <p>The app sets no cookies, shows no advertisements and uses no tracking or analytics tools.</p>
+3. Services the app uses
+When the app opens with an internet connection, your device loads it from these services. As with any website, they receive standard technical information that every internet connection carries, such as your IP address and browser or device type. The app does not send them any of your words or scores.
 
-    <h2>5. Sharing and selling</h2>
-    <p>Because we do not collect personal information, we do not share or sell any.</p>
+GitHub Pages (GitHub, Inc.), which hosts the app’s files. See the GitHub Privacy Statement.
+Google Fonts (Google LLC), which provides the Hindi and English fonts. See the Google Privacy Policy.
+The 🔊 button uses your device’s own text-to-speech feature to read a word aloud. Depending on your phone, that feature may be provided by an online speech service from your device or browser maker, which then receives the word being spoken.
 
-    <h2>6. Keeping and deleting your information</h2>
-    <p>Your daily words and scores stay on your device until you remove them. To delete them, clear the app’s storage (Android: Settings → Apps → Hindi Shabd Abhyas → Storage → Clear storage) or uninstall the app. The developer holds no copy, so there is nothing for us to delete on your behalf.</p>
+4. Cookies, advertising and tracking
+The app sets no cookies, shows no advertisements and uses no tracking or analytics tools.
 
-    <h2>7. Security</h2>
-    <p>The app is delivered over a secure, encrypted connection (HTTPS). Your progress never leaves your device.</p>
+5. Sharing and selling
+Because we do not collect personal information, we do not share or sell any.
 
-    <h2>8. Children</h2>
-    <p>The app does not knowingly collect personal information from anyone, including children.</p>
+6. Keeping and deleting your information
+Your daily words and scores stay on your device until you remove them. To delete them, clear the app’s storage (Android: Settings → Apps → Hindi Shabd Abhyas → Storage → Clear storage) or uninstall the app. The developer holds no copy, so there is nothing for us to delete on your behalf.
 
-    <h2>9. About the word list</h2>
-    <p class="hi">यद्यपि शब्दों और उनके अर्थों की शुद्धता का पूरा ध्यान रखा गया है, फिर भी यह शब्द-सूची कृत्रिम बुद्धिमत्ता (AI) की सहायता से तैयार की गई है, अतः उपयोगकर्ता अपने स्तर पर अर्थ का सत्यापन करने में उचित सावधानी बरतें।</p>
-    <p>Although due care has been taken for the correctness of words and meanings, as the word list is made using AI, due caution is needed at the users’ end to verify the meaning.</p>
+7. Security
+The app is delivered over a secure, encrypted connection (HTTPS). Your progress never leaves your device.
 
-    <h2>10. Changes to this policy</h2>
-    <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+8. Children
+The app does not knowingly collect personal information from anyone, including children.
 
-    <h2>11. Contact</h2>
-    <p>For questions about this policy, write to the developer at the email address shown on the app’s Google Play page.</p>
+9. About the word list
+यद्यपि शब्दों और उनके अर्थों की शुद्धता का पूरा ध्यान रखा गया है, फिर भी यह शब्द-सूची कृत्रिम बुद्धिमत्ता (AI) की सहायता से तैयार की गई है, अतः उपयोगकर्ता अपने स्तर पर अर्थ का सत्यापन करने में उचित सावधानी बरतें।
 
-    <p style="margin-top:32px"><a href="index.html">← Back to the app</a></p>
-  </main>
-</body>
-</html>
+Although due care has been taken for the correctness of words and meanings, as the word list is made using AI, due caution is needed at the users’ end to verify the meaning.
+
+10. Changes to this policy
+If this policy changes, the new version will be posted on this page with a new effective date.
+
+11. Contact
+For questions about this policy, write to the developer at the email address shown on the app’s Google Play page.
