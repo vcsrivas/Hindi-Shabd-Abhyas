@@ -85,6 +85,12 @@
     .progress { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:8px 0; }
     .progress div { height:100%; background:var(--accent); }
     .chips { display:flex; flex-wrap:wrap; gap:8px; padding:10px 0 4px; }
+    button.chip { cursor:pointer; font-family:'Noto Sans Devanagari', sans-serif; line-height:1.4; min-height:40px; }
+    button.chip:hover, button.chip:focus-visible { border-color:var(--word-color); background:#eef4fa; outline:none; }
+    .done-note { color:var(--ok); font-size:14px; padding:10px 0 4px; }
+    #sheet { position:fixed; inset:0; background:rgba(15,23,42,.5); display:flex; align-items:flex-end; justify-content:center; z-index:45; }
+    #sheet .panel { width:100%; max-width:560px; background:var(--bg); border-radius:16px 16px 0 0; padding:14px 14px max(16px, env(safe-area-inset-bottom)); }
+    #sheet .panel .card { margin-bottom:10px; }
     .chip { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 12px;
             font-size:calc(var(--word-size) - 6px); color:var(--word-color); font-weight:600; }
     .hidden { display:none !important; }
@@ -108,6 +114,11 @@
     <div id="who" style="flex-direction:column;align-items:flex-end;gap:2px"><span id="saveMode"></span></div>
   </header>
 
+
+  <div id="sheet" class="hidden" role="dialog" aria-modal="true" aria-label="Word meaning">
+    <div class="panel"><div id="sheetBody"></div>
+      <button class="btn" type="button" data-close-sheet="1" style="width:100%">Close</button></div>
+  </div>
 
   <div id="toast" class="hidden" role="status" aria-live="polite">
     <div><b>No sound?</b> Your phone needs a <b>Hindi voice</b> for its text-to-speech, and the <b>media volume</b> turned up.</div>
@@ -144,7 +155,7 @@
   /* ============ State ============ */
   let WORDS = [];          // [[hindi, meaning, usage], ...]
   let MAP = {};            // hindi -> {h,e,u}
-  let PROG = { days: {}, results: [] };   // days: {"yyyy-mm-dd": [hindi,...]}, results: [{when,type,total,correct,percent,missed}]
+  let PROG = { days: {}, results: [], mastered: [] };   // days: {"yyyy-mm-dd": [hindi,...]}, results: [{when,type,total,correct,percent,missed}], mastered: [hindi,...] answered correctly in a test
   let MODE = 'local';      // 'cloud' (Claude account) or 'local' (this browser)
   let cloudRef = null;
   let writeChain = Promise.resolve();
@@ -219,9 +230,10 @@
 
   /* ============ Saving progress ============ */
   function cleanProg(d) {
-    const out = { days: {}, results: [] };
+    const out = { days: {}, results: [], mastered: [] };
     if (d && typeof d.days === 'object') for (const k in d.days) if (Array.isArray(d.days[k])) out.days[k] = d.days[k].map(String);
     if (d && Array.isArray(d.results)) out.results = d.results.filter(r => r && typeof r === 'object').slice(-300);
+    if (d && Array.isArray(d.mastered)) out.mastered = [...new Set(d.mastered.map(String))].slice(-20000);
     return out;
   }
   function loadLocal() {
@@ -341,8 +353,13 @@
                answer: options.indexOf(w), word: obj(w) };
     });
   }
-  async function saveResult(mode, total, correct, missed) {
+  async function saveResult(mode, total, correct, missed, right) {
     const percent = total ? Math.round(correct * 100 / total) : 0;
+    // Words answered correctly leave My Record; a word answered wrongly later comes back.
+    const m = new Set(PROG.mastered || []);
+    (right || []).forEach(w => m.add(w));
+    missed.forEach(w => m.delete(w));
+    PROG.mastered = [...m];
     PROG.results.push({ when: now(), type: mode === 'quiz' ? 'Quiz' : 'Practice', total, correct, percent, missed: missed.join(', ') });
     PROG.results = PROG.results.slice(-300);
     await persist();
@@ -365,12 +382,15 @@
   }
   function getRecord() {
     const days = sortedDays();
+    const mastered = new Set(PROG.mastered || []);
+    const learned = learnedSet();
     const results = PROG.results.slice().sort((a, b) => a.when < b.when ? 1 : -1);
     return {
-      stats: { days: days.length, learned: learnedSet().size, tests: results.length,
+      stats: { days: days.length, learned: learned.size, mastered: [...learned].filter(w => mastered.has(w)).length, tests: results.length,
                avg: results.length ? Math.round(results.reduce((s, x) => s + (Number(x.percent) || 0), 0) / results.length) : null },
       results: results.slice(0, 100),
-      days: days.map((d, i) => ({ day: i + 1, date: d, words: PROG.days[d].map(h => MAP[h] || { h, e: '', u: '' }) })).reverse(),
+      days: days.map((d, i) => ({ day: i + 1, date: d, total: PROG.days[d].length,
+        words: PROG.days[d].filter(h => !mastered.has(h)).map(h => MAP[h] || { h, e: '', u: '' }) })).reverse(),
     };
   }
 
@@ -411,7 +431,7 @@
   function startTest(mode) {
     const msg = $(mode + '-msg');
     try {
-      TEST = { mode, qs: getQuiz(mode, $(mode + '-n').value), i: 0, score: 0, missed: [], done: false, answered: false };
+      TEST = { mode, qs: getQuiz(mode, $(mode + '-n').value), i: 0, score: 0, missed: [], right: [], done: false, answered: false };
       renderQuestion();
     } catch (e) { msg.textContent = e.message; }
   }
@@ -434,7 +454,7 @@
       b.disabled = true;
       if (j === q.answer) b.classList.add('correct'); else if (j === k) b.classList.add('wrong');
     });
-    if (ok) T.score++; else T.missed.push(q.word);
+    if (ok) { T.score++; T.right.push(q.word.h); } else T.missed.push(q.word);
     $(T.mode + '-fb').innerHTML = `<p class="${ok ? 'good' : 'err'}" style="font-weight:600">${ok ? '✓ Correct!' : '✗ Not quite. The right answer is marked in green.'}</p>
       ${wordCard(q.word)}<button class="btn" data-next="${last ? 'finish' : 'next'}">${last ? 'See result' : 'Next →'}</button>`;
   }
@@ -448,7 +468,7 @@
         <button class="btn" data-again="${T.mode}">Take another</button></div>
       ${T.missed.length ? '<h3>Words to revise</h3>' + T.missed.map(wordCard).join('') : ''}`;
     window.scrollTo(0, 0);
-    await saveResult(T.mode, T.qs.length, T.score, T.missed.map(w => w.h));
+    await saveResult(T.mode, T.qs.length, T.score, T.missed.map(w => w.h), T.right);
     const s = $(T.mode + '-save'); if (s) s.textContent = 'Result saved to your record.';
   }
 
@@ -470,15 +490,18 @@
     const el = $('tab-record'), r = getRecord(), s = r.stats;
     let h = `<div class="stats">
         <div class="stat"><b>${s.days}</b>days</div><div class="stat"><b>${s.learned}</b>words learned</div>
+        <div class="stat"><b>${s.mastered}</b>answered correctly</div>
         <div class="stat"><b>${s.tests}</b>tests taken</div><div class="stat"><b>${s.avg == null ? '–' : s.avg + '%'}</b>average score</div></div>`;
     h += '<h3>Quiz and practice results</h3>';
     h += r.results.length ? `<div class="card" style="padding:8px"><table><tr><th>Date</th><th>Type</th><th>Score</th></tr>
         ${r.results.map(x => `<tr><td>${esc(x.when)}</td><td>${esc(x.type)}</td><td>${Number(x.correct) || 0}/${Number(x.total) || 0} (${Number(x.percent) || 0}%)</td></tr>`).join('')}
         </table></div>` : '<p class="muted">No tests taken yet.</p>';
     h += '<h3>Daily words</h3>';
+    h += r.days.length ? '<p class="muted" style="margin-top:-4px">Tap a word to see its meaning. Words you answer correctly in a quiz or practice test leave this list.</p>' : '';
     h += r.days.length ? r.days.map((d, i) => `<details ${i === 0 ? 'open' : ''}>
-        <summary>Day ${d.day} · ${esc(fmtDate(d.date))} (${d.words.length} words)</summary>
-        <div class="chips">${d.words.map(w => `<span class="chip hi">${esc(w.h)}</span>`).join('')}</div></details>`).join('')
+        <summary>Day ${d.day} · ${esc(fmtDate(d.date))} (${d.words.length ? `${d.words.length} of ${d.total} left` : 'all done ✓'})</summary>
+        ${d.words.length ? `<div class="chips">${d.words.map(w => `<button type="button" class="chip hi" data-word="${esc(w.h)}" aria-label="Meaning of ${esc(w.h)}">${esc(w.h)}</button>`).join('')}</div>`
+          : '<div class="done-note">✓ All words from this day were answered correctly.</div>'}</details>`).join('')
       : '<p class="muted">No words yet. Open "Today" to get your first 10 words.</p>';
     h += `<p class="muted" style="margin-top:16px">${esc($('saveMode').textContent)}.</p>`;
     h += `<p class="muted"><a href="privacy-policy.html" style="color:var(--blue)">Privacy policy</a></p>`;
@@ -495,7 +518,23 @@
     else if (t.dataset.next === 'next') { TEST.i++; renderQuestion(); window.scrollTo(0, 0); }
     else if (t.dataset.next === 'finish') finishTest();
     else if (t.dataset.again) { TEST = null; renderTestSetup(t.dataset.again); }
+    else if (t.dataset.word) showWord(t.dataset.word, t);
+    else if (t.dataset.closeSheet) closeWord();
   });
+  let sheetOpener = null;
+  function showWord(h, opener) {
+    const w = MAP[h] || { h, e: '', u: '' };
+    $('sheetBody').innerHTML = wordCard(w);
+    sheetOpener = opener || null;
+    $('sheet').classList.remove('hidden');
+    const c = $('sheet').querySelector('[data-close-sheet]'); if (c) c.focus();
+  }
+  function closeWord() {
+    $('sheet').classList.add('hidden');
+    if (sheetOpener) { try { sheetOpener.focus(); } catch (e) {} sheetOpener = null; }
+  }
+  $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeWord(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').classList.contains('hidden')) closeWord(); });
 
   /* ============ Start ============ */
   READY = (async () => {
