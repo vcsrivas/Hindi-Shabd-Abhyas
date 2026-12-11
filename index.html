@@ -106,7 +106,8 @@
     #toast button { background:none; border:1px solid rgba(255,255,255,.5); color:#fff; border-radius:8px; padding:6px 12px;
                     font:inherit; font-size:14px; margin-top:10px; cursor:pointer; }
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-  </style>
+  .dev-credit{text-align:center;color:#777;font-size:13px;margin:18px 0 8px}
+</style>
 </head>
 <body>
   <header>
@@ -412,7 +413,7 @@
       let h = `<div class="card"><h2>Today's words</h2>
           <div class="muted">${esc(fmtDate(d.date))} · Day ${d.dayNumber}</div></div>`;
       if (!d.words.length) h += '<div class="card center">🎉 You have learned every word in the list!</div>';
-      el.innerHTML = h + d.words.map(wordCard).join('');
+      el.innerHTML = h + d.words.map(wordCard).join('') + '<p class="dev-credit">Developed by : V C Srivastava</p>';
     } catch (e) { el.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   }
 
