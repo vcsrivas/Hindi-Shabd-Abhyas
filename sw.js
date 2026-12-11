@@ -1,6 +1,6 @@
 /* Offline support for हिंदी शब्द अभ्यास.
    Change VERSION whenever you change any file, so phones pick up the new copy. */
-const VERSION = 'v5-2026-12-10';
+const VERSION = 'v6-2026-12-11';
 const CACHE = 'hsa-' + VERSION;
 const APP_FILES = [
   './', './index.html', './words.json', './manifest.webmanifest',
